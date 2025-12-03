@@ -182,7 +182,8 @@ metadata:
   run_ui: false
 
 test_plan:
-  current_focus: []
+  current_focus:
+    - "Contact Form Component with Backend Integration"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
