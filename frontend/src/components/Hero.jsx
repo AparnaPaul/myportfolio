@@ -87,7 +87,7 @@ const Hero = ({ isVisible }) => {
             <div className="relative">
               <div className="w-80 h-80 rounded-full overflow-hidden border-4 border-[#00D9FF] shadow-2xl shadow-[#00D9FF]/30 hover:scale-105 transition-transform duration-500">
                 <img
-                  src="https://customer-assets.emergentagent.com/job_aparna-portfolio/artifacts/ozn3c1g7_image.png"
+                  src="images/picofme.png"
                   alt="Aparna Paul"
                   className="w-full h-full object-cover"
                   onError={(e) => {
