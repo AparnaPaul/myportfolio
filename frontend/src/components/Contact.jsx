@@ -66,7 +66,32 @@ const Contact = ({ isVisible }) => {
         setFormData({ name: '', email: '', message: '' });
       }
     } catch (error) {
-      const errorMessage = error.response?.data?.detail || 'Failed to send message. Please try again.';
+      console.error('Contact form error:', error);
+      
+      // Handle different error response formats
+      let errorMessage = 'Failed to send message. Please try again.';
+      
+      if (error.response?.data) {
+        const errorData = error.response.data;
+        
+        // Handle FastAPI validation errors (array format)
+        if (Array.isArray(errorData.detail)) {
+          errorMessage = errorData.detail.map(err => err.msg || err.message).join(', ');
+        }
+        // Handle single error string
+        else if (typeof errorData.detail === 'string') {
+          errorMessage = errorData.detail;
+        }
+        // Handle object with message property
+        else if (errorData.message) {
+          errorMessage = errorData.message;
+        }
+        // Handle validation error object
+        else if (errorData.detail && typeof errorData.detail === 'object') {
+          errorMessage = JSON.stringify(errorData.detail);
+        }
+      }
+      
       toast({
         title: 'Error',
         description: errorMessage,
