@@ -42,123 +42,57 @@ const Contact = ({ isVisible }) => {
       <div className="max-w-7xl mx-auto">
         <div className={`text-center mb-16 ${isVisible ? 'animate-fade-in-up' : 'opacity-0'}`}>
           <h2 className="text-4xl md:text-5xl font-bold text-[#F8FAFC] mb-4">
-            Get In <span className="gradient-text">Touch</span>
+            Let's <span className="gradient-text">Connect</span>
           </h2>
           <div className="w-24 h-1 bg-gradient-to-r from-[#00D9FF] to-[#00B8D9] mx-auto mb-6"></div>
           <p className="text-lg text-[#94A3B8] max-w-2xl mx-auto">
-            Let's collaborate on your next project. I'm always open to discussing new opportunities and innovative ideas.
+            I'm always open to discussing new opportunities, innovative projects, and collaborations.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-5 gap-8">
-          {/* Contact Info - 2 columns */}
-          <div className="md:col-span-2 space-y-6">
-            <div className={`${isVisible ? 'animate-fade-in-up' : 'opacity-0'}`} style={{ animationDelay: '0.1s' }}>
-              <h3 className="text-2xl font-bold text-[#F8FAFC] mb-6">Contact Information</h3>
-              <div className="space-y-4">
-                {contactInfo.map((info, index) => {
-                  const Icon = info.icon;
-                  return (
-                    <Card
-                      key={index}
-                      className="bg-[#1E293B] border-[#334155] p-4 hover:border-[#00D9FF] transition-all duration-300 hover:scale-105"
-                    >
-                      {info.href ? (
-                        <a
-                          href={info.href}
-                          target={info.href.startsWith('http') ? '_blank' : undefined}
-                          rel={info.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                          className="flex items-center gap-4 group"
-                        >
-                          <div className="w-10 h-10 bg-[#00D9FF]/10 rounded-lg flex items-center justify-center shrink-0 group-hover:bg-[#00D9FF]/20 transition-colors">
-                            <Icon className="text-[#00D9FF]" size={20} />
-                          </div>
-                          <div>
-                            <p className="text-xs text-[#64748B]">{info.label}</p>
-                            <p className="text-[#F8FAFC] font-medium group-hover:text-[#00D9FF] transition-colors">
-                              {info.value}
-                            </p>
-                          </div>
-                        </a>
-                      ) : (
-                        <div className="flex items-center gap-4">
-                          <div className="w-10 h-10 bg-[#00D9FF]/10 rounded-lg flex items-center justify-center shrink-0">
-                            <Icon className="text-[#00D9FF]" size={20} />
-                          </div>
-                          <div>
-                            <p className="text-xs text-[#64748B]">{info.label}</p>
-                            <p className="text-[#F8FAFC] font-medium">{info.value}</p>
-                          </div>
-                        </div>
-                      )}
-                    </Card>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-
-          {/* Contact Form - 3 columns */}
-          <div className="md:col-span-3">
-            <Card
-              className={`bg-[#1E293B] border-[#334155] p-8 hover:border-[#00D9FF] transition-all duration-300 ${
-                isVisible ? 'animate-fade-in-up' : 'opacity-0'
-              }`}
-              style={{ animationDelay: '0.2s' }}
-            >
-              <h3 className="text-2xl font-bold text-[#F8FAFC] mb-6">Send a Message</h3>
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="space-y-2">
-                  <Label htmlFor="name" className="text-[#F8FAFC]">Name</Label>
-                  <Input
-                    id="name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    placeholder="Your name"
-                    className="bg-[#0F1A2E] border-[#334155] text-[#F8FAFC] focus:border-[#00D9FF] transition-colors"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="email" className="text-[#F8FAFC]">Email</Label>
-                  <Input
-                    id="email"
-                    name="email"
-                    type="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    placeholder="your.email@example.com"
-                    className="bg-[#0F1A2E] border-[#334155] text-[#F8FAFC] focus:border-[#00D9FF] transition-colors"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="message" className="text-[#F8FAFC]">Message</Label>
-                  <Textarea
-                    id="message"
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    placeholder="Tell me about your project or just say hi!"
-                    rows={6}
-                    className="bg-[#0F1A2E] border-[#334155] text-[#F8FAFC] focus:border-[#00D9FF] transition-colors resize-none"
-                  />
-                </div>
-                <Button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full bg-[#00D9FF] hover:bg-[#00B8D9] text-[#0A192F] font-semibold text-lg py-6 transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-[#00D9FF]/30 disabled:opacity-50 disabled:cursor-not-allowed"
+        <div className="max-w-4xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-6">
+            {contactInfo.map((info, index) => {
+              const Icon = info.icon;
+              return (
+                <Card
+                  key={index}
+                  className={`bg-[#1E293B] border-[#334155] p-6 hover:border-[#00D9FF] transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-[#00D9FF]/20 ${
+                    isVisible ? 'animate-fade-in-up' : 'opacity-0'
+                  }`}
+                  style={{ animationDelay: `${index * 0.1}s` }}
                 >
-                  {isSubmitting ? (
-                    <span>Sending...</span>
+                  {info.href ? (
+                    <a
+                      href={info.href}
+                      target={info.href.startsWith('http') ? '_blank' : undefined}
+                      rel={info.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                      className="flex items-center gap-4 group"
+                    >
+                      <div className="w-14 h-14 bg-[#00D9FF]/10 rounded-lg flex items-center justify-center shrink-0 group-hover:bg-[#00D9FF]/20 transition-colors">
+                        <Icon className="text-[#00D9FF]" size={24} />
+                      </div>
+                      <div className="flex-1">
+                        <p className="text-sm text-[#64748B] mb-1">{info.label}</p>
+                        <p className="text-[#F8FAFC] font-medium group-hover:text-[#00D9FF] transition-colors text-lg">
+                          {info.value}
+                        </p>
+                      </div>
+                    </a>
                   ) : (
-                    <>
-                      <Send size={20} className="mr-2" />
-                      Send Message
-                    </>
+                    <div className="flex items-center gap-4">
+                      <div className="w-14 h-14 bg-[#00D9FF]/10 rounded-lg flex items-center justify-center shrink-0">
+                        <Icon className="text-[#00D9FF]" size={24} />
+                      </div>
+                      <div className="flex-1">
+                        <p className="text-sm text-[#64748B] mb-1">{info.label}</p>
+                        <p className="text-[#F8FAFC] font-medium text-lg">{info.value}</p>
+                      </div>
+                    </div>
                   )}
-                </Button>
-              </form>
-            </Card>
+                </Card>
+              );
+            })}
           </div>
         </div>
       </div>
