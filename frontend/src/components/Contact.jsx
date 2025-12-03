@@ -26,7 +26,7 @@ const Contact = ({ isVisible }) => {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
 
@@ -53,24 +53,28 @@ const Contact = ({ isVisible }) => {
       return;
     }
 
-    // Store in localStorage (mock submission)
-    const submissions = JSON.parse(localStorage.getItem('contactSubmissions') || '[]');
-    submissions.push({
-      ...formData,
-      timestamp: new Date().toISOString()
-    });
-    localStorage.setItem('contactSubmissions', JSON.stringify(submissions));
-
-    // Success feedback
-    setTimeout(() => {
+    // Submit to backend
+    try {
+      const response = await axios.post(`${BACKEND_URL}/api/contact`, formData);
+      
+      if (response.data.success) {
+        toast({
+          title: 'Message Sent!',
+          description: response.data.message,
+          className: 'bg-green-500/20 border-green-500/30 text-green-400'
+        });
+        setFormData({ name: '', email: '', message: '' });
+      }
+    } catch (error) {
+      const errorMessage = error.response?.data?.detail || 'Failed to send message. Please try again.';
       toast({
-        title: 'Message Sent!',
-        description: 'Thank you for reaching out. I\'ll get back to you soon!',
-        className: 'bg-green-500/20 border-green-500/30 text-green-400'
+        title: 'Error',
+        description: errorMessage,
+        variant: 'destructive'
       });
-      setFormData({ name: '', email: '', message: '' });
+    } finally {
       setIsSubmitting(false);
-    }, 1000);
+    }
   };
 
   const contactInfo = [
