@@ -157,11 +157,11 @@ frontend:
     file: "/app/frontend/src/components/Contact.jsx"
     stuck_count: 0
     priority: "high"
-    needs_retesting: false
+    needs_retesting: true
     status_history:
       - working: "NA"
         agent: "main"
-        comment: "Integrated Contact.jsx with backend API. Removed localStorage mock. Now uses axios to POST to /api/contact endpoint. Handles success and error responses with toast notifications. Form clears on successful submission."
+        comment: "Integrated Contact.jsx with backend API. Removed localStorage mock. Now uses axios to POST to /api/contact endpoint. Handles success and error responses with toast notifications. Form clears on successful submission. Ready for UI testing."
 
   - task: "Portfolio Website - All Static Sections"
     implemented: true
