@@ -6,6 +6,9 @@ import { Textarea } from './ui/textarea';
 import { Label } from './ui/label';
 import { useToast } from '../hooks/use-toast';
 import { Mail, Phone, MapPin, Linkedin, Github, Send } from 'lucide-react';
+import axios from 'axios';
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 
 const Contact = ({ isVisible }) => {
   const { toast } = useToast();
